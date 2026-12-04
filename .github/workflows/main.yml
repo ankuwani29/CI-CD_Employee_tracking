@@ -4,6 +4,9 @@ on: workflow_dispatch
 jobs:
    javaBuild: 
       runs-on: ubuntu-latest
+      defaults:
+       run:
+        working-directory: employee-tracker
       steps:
          - name: Checkout code
            uses: actions/checkout@v7
@@ -16,7 +19,7 @@ jobs:
              cache: 'maven'
 
          - name: Build with Maven
-           run: mvn clean package
+           run: mvn clean package 
 
          - name: Docker login
            uses: docker/login-action@v4
