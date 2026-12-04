@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Tracker</title>
+    <style>
+        body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1c2430;margin:0}
+        main{max-width:520px;margin:0 auto;padding:24px 16px}
+        .card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:20px}
+        h1{margin:0 0 16px;font-size:1.4rem}
+        label{display:block;font-weight:600;margin:12px 0 4px}
+        input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cfd6e0;border-radius:8px;font:inherit}
+        .error{color:#d64545;font-size:.85rem;margin-top:4px}
+        .actions{display:flex;gap:8px;margin-top:20px}
+        .btn{display:inline-block;padding:9px 16px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2430;font:inherit;text-decoration:none;cursor:pointer}
+        .primary{background:#2f5bea;border-color:#2f5bea;color:#fff}
+    </style>
+</head>
+<body>
+<main>
+    <div class="card">
+        <h1 th:text="${title}">Add new employee</h1>
+        <form th:action="@{/employees/save}" th:object="${employee}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label for="firstName">First name</label>
+            <input id="firstName" type="text" th:field="*{firstName}">
+            <div class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+
+            <label for="lastName">Last name</label>
+            <input id="lastName" type="text" th:field="*{lastName}">
+            <div class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+
+            <label for="dob">Date of birth</label>
+            <input id="dob" type="date" th:field="*{dob}">
+            <div class="error" th:if="${#fields.hasErrors('dob')}" th:errors="*{dob}"></div>
+
+            <label for="projectName">Project name</label>
+            <input id="projectName" type="text" th:field="*{projectName}">
+            <div class="error" th:if="${#fields.hasErrors('projectName')}" th:errors="*{projectName}"></div>
+
+            <div class="actions">
+                <button class="btn primary" type="submit">Save</button>
+                <a class="btn" th:href="@{/employees}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

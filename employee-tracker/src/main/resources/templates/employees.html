@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Tracker</title>
+    <style>
+        body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1c2430;margin:0}
+        main{max-width:900px;margin:0 auto;padding:24px 16px}
+        h1{margin:0 0 16px}
+        .card{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:16px;margin-bottom:16px}
+        .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+        .search{display:flex;gap:8px;flex-wrap:wrap}
+        input[type=text]{padding:9px 12px;border:1px solid #cfd6e0;border-radius:8px;font:inherit;min-width:220px}
+        .btn{display:inline-block;padding:8px 14px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#1c2430;font:inherit;text-decoration:none;cursor:pointer}
+        .primary{background:#2f5bea;border-color:#2f5bea;color:#fff}
+        .danger{color:#d64545;border-color:#d64545}
+        table{width:100%;border-collapse:collapse;margin-top:12px}
+        th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e3e7ee}
+        th{color:#6b7686;font-size:.8rem}
+        td.act{text-align:right;white-space:nowrap}
+        td.act form{display:inline}
+        .wrap{overflow-x:auto}
+        .msg{padding:10px 14px;border-radius:8px;margin-bottom:12px;background:#e7f6ec;color:#1d6b3a}
+        .err{background:#fdeaea;color:#a02525}
+        .empty{color:#6b7686;text-align:center;padding:24px 0}
+    </style>
+</head>
+<body>
+<main>
+    <h1>Employee Tracker</h1>
+
+    <div class="msg" th:if="${message}" th:text="${message}"></div>
+    <div class="msg err" th:if="${error}" th:text="${error}"></div>
+
+    <div class="card">
+        <div class="bar">
+            <form class="search" th:action="@{/employees}" method="get">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name or project…">
+                <button class="btn" type="submit">Search</button>
+                <a class="btn" th:href="@{/employees}">Reset</a>
+            </form>
+            <a class="btn primary" th:href="@{/employees/new}">+ Add employee</a>
+        </div>
+
+        <div class="wrap">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>First name</th><th>Last name</th><th>DOB</th><th>Project</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${employees}">
+                    <td th:text="${e.id}"></td>
+                    <td th:text="${e.firstName}"></td>
+                    <td th:text="${e.lastName}"></td>
+                    <td th:text="${#temporals.format(e.dob, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${e.projectName}"></td>
+                    <td class="act">
+                        <a class="btn" th:href="@{/employees/{id}/edit(id=${e.id})}">Edit</a>
+                        <form th:action="@{/employees/{id}/delete(id=${e.id})}" method="post"
+                              onsubmit="return confirm('Delete this employee?');">
+                            <button class="btn danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="empty" th:if="${#lists.isEmpty(employees)}">No employees found.</div>
+    </div>
+</main>
+</body>
+</html>
