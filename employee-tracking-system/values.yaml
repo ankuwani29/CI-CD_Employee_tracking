@@ -1,0 +1,32 @@
+Ingress:
+  className: nginx
+  host: www.ankusys.com
+  port: 80                      # Service port (not the container port)
+
+Namespace:
+  name: emp-prod
+
+app:
+  replicasCount: 2
+  imageName: iamankitdocker29/employee-tracking-system
+  tagName: latest
+  containerPortNumber: 8080
+
+  service:
+    serviceType: ClusterIP
+    port: 80
+    targetPortNumber: 8080      # port the Spring Boot container listens on
+
+database:
+  replicasCount: 1              # keep at 1: this setup does not do MySQL replication
+  imageName: mysql:8.0
+  containerPortNumber: 3306
+  name: employee_db
+  user: appuser                 # cannot be "root"
+  rootPassword: "ChangeMe-Root#1"   # hardcoded for now: change before pushing to a public repo
+  password: "ChangeMe-App#1"
+  storageSize: 1Gi
+
+  service:
+    port: 3306
+    targetPortNumber: 3306

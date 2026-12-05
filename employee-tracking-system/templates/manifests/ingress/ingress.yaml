@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: employee-ingress
+  namespace: {{ .Values.Namespace.name }}
+spec:
+  ingressClassName: {{ .Values.Ingress.className }}
+  rules:
+    - host: {{ .Values.Ingress.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app-service
+                port:
+                  number: {{ .Values.Ingress.port }}

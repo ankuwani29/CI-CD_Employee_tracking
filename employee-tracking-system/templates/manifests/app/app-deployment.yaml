@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deployment
+  namespace: {{ .Values.Namespace.name }}
+spec:
+  replicas: {{ .Values.app.replicasCount }}
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      initContainers:
+        - name: wait-for-db
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z db-statefulset-0.db-headlessservice {{ .Values.database.service.port }}; do echo waiting for mysql; sleep 3; done"]
+      containers:
+        - name: app-web-container
+          image: "{{ .Values.app.imageName }}:{{ .Values.app.tagName }}"
+          ports:
+            - containerPort: {{ .Values.app.containerPortNumber }}
+          env:
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: SPRING_DATASOURCE_URL
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: db-config
+                  key: MYSQL_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secrets
+                  key: MYSQL_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /employees
+              port: {{ .Values.app.containerPortNumber }}
+            initialDelaySeconds: 40
+            periodSeconds: 10
