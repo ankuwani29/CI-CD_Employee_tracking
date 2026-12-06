@@ -31,3 +31,14 @@ jobs:
            run: |
              docker build -t ${{ vars.DOCKER_USERNAME }}/employee-tracking-system:latest .
              docker push ${{ vars.DOCKER_USERNAME }}/employee-tracking-system:latest     
+             
+         - name: GitOps - update image tag
+           run: sed -i 's/^  tagName: .*/  tagName: "${{ github.run_number }}"/' employee-tracking-system/values.yaml
+
+         - name: Commit and push
+          run: |
+                git config user.name "ankuwani29"
+                git config user.email "ankitkothawade29@gmail.com"
+                git add employee-tracking-system/values.yaml
+                git commit -m "Updated image tag to ${{ github.run_number }}"
+                git push
