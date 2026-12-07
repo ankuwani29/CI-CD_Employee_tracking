@@ -1,5 +1,5 @@
 <b>WELCOME TO EMPLOYEE TRACKING CI-CD PIPELINE</b> 
-<br/><br/><br/><br/><br/>
+<br/><br/><br/>
 
 
 <img width="1607" height="647" alt="image" src="https://github.com/user-attachments/assets/370df8c6-b323-4120-bbb5-3a1e97de3f1b" />
