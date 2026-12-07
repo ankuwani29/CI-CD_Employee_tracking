@@ -15,6 +15,13 @@
 
 <br/><br/>
 
+<img width="1092" height="592" alt="image" src="https://github.com/user-attachments/assets/289c4186-b3f7-4b8a-816f-e1e2b9c61038" />
+<br/> 
+<img width="896" height="477" alt="image" src="https://github.com/user-attachments/assets/f50caea9-3716-4fec-9e9f-fd51cc02cb19" />
+
+
+<br/><br/>
+
 ##Need to Install :
  - argocd
  - argo-rollouts
@@ -28,4 +35,3 @@
 - kubectl get all -n ingress-nginx
 - kubectl argo rollouts get rollout app-deployment
 - helm get -A
-- 
