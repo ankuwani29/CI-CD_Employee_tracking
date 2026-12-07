@@ -10,3 +10,17 @@ spec:
   ports:
     - port: {{ .Values.app.service.port }}
       targetPort: {{ .Values.app.service.targetPortNumber }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-canary-service
+  namespace: {{ .Values.Namespace.name }}
+spec:
+  type: {{ .Values.app.service.serviceType }}
+  selector:
+    app: app
+  ports:
+    - port: {{ .Values.app.service.port }}
+      targetPort: {{ .Values.app.service.targetPortNumber }}
