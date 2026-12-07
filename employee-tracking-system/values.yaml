@@ -23,8 +23,8 @@ database:
   containerPortNumber: 3306
   name: employee_db
   user: appuser                 # cannot be "root"
-  rootPassword: "ChangeMe-Root#1"   # hardcoded for now: change before pushing to a public repo
-  password: "ChangeMe-App#1"
+  rootPassword: "Page@1996"   # hardcoded for now: change before pushing to a public repo
+  password: "Page@1996"
   storageSize: 1Gi
 
   service:
