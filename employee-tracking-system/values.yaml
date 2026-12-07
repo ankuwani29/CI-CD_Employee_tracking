@@ -7,7 +7,7 @@ Namespace:
   name: emp-prod
 
 app:
-  replicasCount: 2
+  replicasCount: 4
   imageName: iamankitdocker29/employee-tracking-system
   tagName: "12"
   containerPortNumber: 8080
@@ -18,7 +18,7 @@ app:
     targetPortNumber: 8080      # port the Spring Boot container listens on
 
 database:
-  replicasCount: 1              # keep at 1: this setup does not do MySQL replication
+  replicasCount: 2              # keep at 1: this setup does not do MySQL replication
   imageName: mysql:8.0
   containerPortNumber: 3306
   name: employee_db
