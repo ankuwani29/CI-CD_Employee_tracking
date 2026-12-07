@@ -8,10 +8,6 @@ spec:
   selector:
     matchLabels:
       app: app
-  template:
-    metadata:
-      labels:
-        app: app
   strategy:
     canary:
       stableService: app-service
@@ -28,7 +24,11 @@ spec:
             duration: 45s
         - setWeight: 75
         - pause:
-            duration: 45s      
+            duration: 45s
+  template:
+    metadata:
+      labels:
+        app: app
     spec:
       initContainers:
         - name: wait-for-db
@@ -55,6 +55,8 @@ spec:
                 secretKeyRef:
                   name: db-secrets
                   key: MYSQL_PASSWORD
+            - name: SERVER_TOMCAT_USERELATIVEREDIRECTS
+              value: "true"
           readinessProbe:
             httpGet:
               path: /employees
