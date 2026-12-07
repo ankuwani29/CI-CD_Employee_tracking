@@ -35,3 +35,5 @@
 - kubectl get all -n ingress-nginx
 - kubectl argo rollouts get rollout app-deployment
 - helm get -A
+
+##We have created two services one is for stable app and other one is for canary-deployment service. Whenever we deploy new image version that time canary-service will create new vesrions  with their pod and then replaced with stable version.
