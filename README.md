@@ -22,6 +22,13 @@
 
 <br/><br/>
 
+USE jenkins piepline for CI part as well. 
+<br/><br/>
+<img width="1866" height="520" alt="image" src="https://github.com/user-attachments/assets/d78e120d-183e-44e9-ac37-7e0d1e17833b" />
+
+<br/><br/>
+
+
 ##Need to Install :
  - argocd
  - argo-rollouts
