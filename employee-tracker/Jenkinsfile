@@ -1,0 +1,74 @@
+pipeline {
+  agent any
+
+  tools {
+    maven 'mymaven'
+  }
+
+  environment {
+    IMAGE        = 'iamankitdocker29/employee-tracking-system'
+    TAG          = "${BUILD_NUMBER}"
+    DOCKER_CREDS = credentials('dockerhub-creds')
+    REPO_URL     = 'https://github.com/<your-github-user>/CI-CD_Employee_tracking.git'
+  }
+
+  stages {
+
+    stage('Code Checkout') {
+      steps {
+        git branch: 'main', url: "${REPO_URL}"
+        echo 'Code checkout is successful'
+      }
+    }
+
+    stage('Code Build') {
+      steps {
+        dir('employee-tracker') {
+          sh 'mvn -B clean package'
+        }
+        echo 'Code build is successful'
+      }
+    }
+
+    stage('Docker Login') {
+      steps {
+        sh 'echo "$DOCKER_CREDS_PSW" | docker login -u "$DOCKER_CREDS_USR" --password-stdin'
+      }
+    }
+
+    stage('Docker Image Build') {
+      steps {
+        dir('employee-tracker') {
+          sh 'docker build -t $IMAGE:$TAG .'
+        }
+      }
+    }
+
+    stage('Docker Image Push') {
+      steps {
+        sh 'docker push $IMAGE:$TAG'
+      }
+    }
+
+    stage('Update Image Tag') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
+          sh '''
+            sed -i "s/^  tagName: .*/  tagName: \\"$TAG\\"/" employee-tracking-system/values.yaml
+            git config user.name "jenkins"
+            git config user.email "jenkins@users.noreply.github.com"
+            git add employee-tracking-system/values.yaml
+            git commit -m "Updated image tag to $TAG"
+            git push https://$GIT_USER:$GIT_TOKEN@github.com/<your-github-user>/CI-CD_Employee_tracking.git HEAD:main
+          '''
+        }
+      }
+    }
+  }
+
+  post {
+    always  { sh 'docker logout || true' }
+    success { echo 'Pipeline finished. Argo CD will deploy the new tag.' }
+    failure { echo 'Pipeline failed. Check the log of the failed stage.' }
+  }
+}
