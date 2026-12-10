@@ -3,13 +3,14 @@ pipeline {
 
   tools {
     maven 'mymaven'
+    jdk 'jdk21'
   }
 
   environment {
-    IMAGE        = 'iamankitdocker29/employee-tracking-system'
+    IMAGE        = 'ankitwani29/employee-tracking-system'
     TAG          = "${BUILD_NUMBER}"
     DOCKER_CREDS = credentials('dockerhub-creds')
-    REPO_URL     = 'https://github.com/<your-github-user>/CI-CD_Employee_tracking.git'
+    REPO_URL     = 'https://github.com/ankuwani29/CI-CD_Employee_tracking.git'
   }
 
   stages {
@@ -55,11 +56,11 @@ pipeline {
         withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
           sh '''
             sed -i "s/^  tagName: .*/  tagName: \\"$TAG\\"/" employee-tracking-system/values.yaml
-            git config user.name "jenkins"
-            git config user.email "jenkins@users.noreply.github.com"
+            git config user.name "ankuwani29"
+            git config user.email "ankitkothawade29@gmail.com"
             git add employee-tracking-system/values.yaml
             git commit -m "Updated image tag to $TAG"
-            git push https://$GIT_USER:$GIT_TOKEN@github.com/<your-github-user>/CI-CD_Employee_tracking.git HEAD:main
+            git push https://$GIT_USER:$GIT_TOKEN@github.com/ankuwani29/CI-CD_Employee_tracking.git HEAD:main
           '''
         }
       }
