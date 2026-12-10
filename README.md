@@ -43,4 +43,12 @@ USE jenkins piepline for CI part as well.
 - kubectl argo rollouts get rollout app-deployment
 - helm get -A
 
+#JenkinsCI:
+- jdk21 required.
+- Github cred with access token
+- docker credentials.
+- maven, jdk - tools
+- Add Jenkins as users in docker group.
+- make sure the Github username changed in pipeline 
+
 ##We have created two services one is for stable app and other one is for canary-deployment service. Whenever we deploy new image version that time canary-service will create new vesrions  with their pod and then replaced with stable version.
