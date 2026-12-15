@@ -1,5 +1,7 @@
 name: Employee_tracking system
-on: workflow_dispatch
+
+on:
+  workflow_dispatch
 
 permissions:
   contents: write
@@ -7,9 +9,10 @@ permissions:
 jobs:
   javaBuild:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -23,15 +26,34 @@ jobs:
         run: mvn clean package
 
       - name: Docker login
-        uses: docker/login-action@v4
+        uses: docker/login-action@v3
         with:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Docker build and push
+      - name: Docker build
         working-directory: employee-tracker
         run: |
           docker build -t ${{ vars.DOCKER_USERNAME }}/employee-tracking-system:${{ github.run_number }} .
+
+      - name: Trivy Scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ vars.DOCKER_USERNAME }}/employee-tracking-system:${{ github.run_number }}
+          format: 'table'
+          output: 'trivy-report.txt'
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
+          exit-code: '0'
+
+      - name: Upload Trivy Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy-report.txt
+
+      - name: Push Docker Image
+        run: |
           docker push ${{ vars.DOCKER_USERNAME }}/employee-tracking-system:${{ github.run_number }}
 
       - name: GitOps - update image tag
@@ -43,5 +65,5 @@ jobs:
           git config user.name "ankuwani29"
           git config user.email "ankitkothawade29@gmail.com"
           git add employee-tracking-system/values.yaml
-          git commit -m "Updated image tag to ${{ github.run_number }}"
+          git commit -m "Updated image tag to ${{ github.run_number }}" || true
           git push
