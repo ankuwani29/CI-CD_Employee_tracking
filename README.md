@@ -25,7 +25,7 @@
 USE jenkins piepline for CI part as well. 
 <br/><br/>
 <img width="1442" height="466" alt="image" src="https://github.com/user-attachments/assets/6ac3305f-0421-440f-b441-bbb56d5c32ac" /> <br/><br/>
-<img width="1435" height="255" alt="image" src="https://github.com/user-attachments/assets/9efe4bc8-dbb9-4e60-bdbb-7efef86a2cf2" /> <br/><br/>
+
 
 
 <br/><br/>
@@ -33,8 +33,8 @@ USE jenkins piepline for CI part as well.
 GitHub Actions: 
 <br/><br/>
 
-<img width="1882" height="612" alt="image" src="https://github.com/user-attachments/assets/c0907106-d7a3-4001-9917-951d8490d1b4" />
-
+<img width="1882" height="612" alt="image" src="https://github.com/user-attachments/assets/c0907106-d7a3-4001-9917-951d8490d1b4" /> <br/><br/>
+<img width="1435" height="255" alt="image" src="https://github.com/user-attachments/assets/9efe4bc8-dbb9-4e60-bdbb-7efef86a2cf2" /> <br/><br/>
 <br/><br/>
 
 
