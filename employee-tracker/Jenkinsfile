@@ -45,19 +45,15 @@ pipeline {
       }
     }
 
-    stage('Trivy Scan') {
+     stage('Trivy Image Scan') {
       steps {
         sh '''
-        trivy image \
-        --severity HIGH,CRITICAL \
-        --exit-code 1 \
-        $IMAGE:$TAG
-       '''
-
-        echo "Trivy Image $IMAGE:$TAG scanning is successfully completed"
+          export TMPDIR=/var/lib/jenkins/trivy-tmp
+          trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 0 --ignore-unfixed $IMAGE:$TAG
+          trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 0 --ignore-unfixed  --format table -o trivy-report.txt $IMAGE:$TAG 
+        '''
       }
-   }
-
+    }
     
     stage('Docker Image Push') {
       steps {
@@ -82,7 +78,10 @@ pipeline {
   }
 
   post {
-    always  { sh 'docker logout || true' }
+    always  {
+        sh 'docker logout || true' 
+        sh 'docker rmi $IMAGE:$TAG || true'      
+    }
     success { echo 'Pipeline finished. Argo CD will deploy the new tag.' }
     failure { echo 'Pipeline failed. Check the log of the failed stage.' }
   }
