@@ -29,6 +29,13 @@ USE jenkins piepline for CI part as well.
 
 <br/><br/>
 
+GitHub Actions: 
+<br/><br/>
+
+<img width="1882" height="612" alt="image" src="https://github.com/user-attachments/assets/c0907106-d7a3-4001-9917-951d8490d1b4" />
+
+<br/><br/>
+
 
 **##Need to Install :**
  - argocd
