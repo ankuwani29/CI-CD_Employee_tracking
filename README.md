@@ -24,7 +24,8 @@
 
 USE jenkins piepline for CI part as well. 
 <br/><br/>
-<img width="1866" height="520" alt="image" src="https://github.com/user-attachments/assets/d78e120d-183e-44e9-ac37-7e0d1e17833b" />
+<img width="1442" height="466" alt="image" src="https://github.com/user-attachments/assets/6ac3305f-0421-440f-b441-bbb56d5c32ac" />
+
 
 <br/><br/>
 
@@ -53,8 +54,7 @@ USE jenkins piepline for CI part as well.
 
 **##Trivy Scan:** 
 - Download Docker :
-   **#Download Docker:**
-     sudo apt install docker.io
+    sudo apt install docker.io
   
 - Download trivy scan on Jenkins server :
     # Download and install Trivy
@@ -64,11 +64,13 @@ USE jenkins piepline for CI part as well.
  
  - Run this on jenkins server to setup tmp directory:
    
-    mkdir -p /var/lib/jenkins/trivy-tmp
-    chown jenkins:jenkins /var/lib/jenkins/trivy-tmp
-    cd /var/lib/jenkins
-    sudo -u jenkins env TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --download-db-only
-    sudo -u jenkins env TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --download-java-db-only
+    mkdir -p /var/lib/jenkins/trivy-tmp <br/>
+    chown jenkins:jenkins /var/lib/jenkins/trivy-tmp <br/>
+    cd /var/lib/jenkins <br/>
+    sudo -u jenkins env TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --download-db-only <br/>
+    sudo -u jenkins env TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --download-java-db-only <br/>
+    <br/>
+    ls -lh /var/lib/jenkins/.cache/trivy/db /var/lib/jenkins/.cache/trivy/java-db <br/>
 
-    ls -lh /var/lib/jenkins/.cache/trivy/db /var/lib/jenkins/.cache/trivy/java-db 
+   
 ##We have created two services one is for stable app and other one is for canary-deployment service. Whenever we deploy new image version that time canary-service will create new vesrions  with their pod and then replaced with stable version.
