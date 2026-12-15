@@ -29,26 +29,46 @@ USE jenkins piepline for CI part as well.
 <br/><br/>
 
 
-##Need to Install :
+**##Need to Install :**
  - argocd
  - argo-rollouts
  - local-path storage if not gp3.
  - ingress-nginx
  - add www.ankusys.com NodeIP  to local/host file.
 
-##Main commands:
+**##Main commands:**
 - kubectl get all -n emp-prod
 - kubectl get sc
 - kubectl get all -n ingress-nginx
 - kubectl argo rollouts get rollout app-deployment
 - helm get -A
 
-#JenkinsCI:
+**#JenkinsCI:**
 - jdk21 required.
 - Github cred with access token
 - docker credentials.
 - maven, jdk - tools
 - Add Jenkins as users in docker group.
-- make sure the Github username changed in pipeline 
+- make sure the Github username changed in pipeline
 
+**##Trivy Scan:** 
+- Download Docker :
+   **#Download Docker:**
+     sudo apt install docker.io
+  
+- Download trivy scan on Jenkins server :
+    # Download and install Trivy
+      curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+    # Verify installation
+      trivy --version
+ 
+ - Run this on jenkins server to setup tmp directory:
+   
+    mkdir -p /var/lib/jenkins/trivy-tmp
+    chown jenkins:jenkins /var/lib/jenkins/trivy-tmp
+    cd /var/lib/jenkins
+    sudo -u jenkins env TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --download-db-only
+    sudo -u jenkins env TMPDIR=/var/lib/jenkins/trivy-tmp trivy image --download-java-db-only
+
+    ls -lh /var/lib/jenkins/.cache/trivy/db /var/lib/jenkins/.cache/trivy/java-db 
 ##We have created two services one is for stable app and other one is for canary-deployment service. Whenever we deploy new image version that time canary-service will create new vesrions  with their pod and then replaced with stable version.
