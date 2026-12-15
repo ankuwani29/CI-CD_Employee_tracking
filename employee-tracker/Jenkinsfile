@@ -45,6 +45,20 @@ pipeline {
       }
     }
 
+    stage('Trivy Scan') {
+      steps {
+        sh '''
+        trivy image \
+        --severity HIGH,CRITICAL \
+        --exit-code 1 \
+        $IMAGE:$TAG
+       '''
+
+        echo "Trivy Image $IMAGE:$TAG scanning is successfully completed"
+      }
+   }
+
+    
     stage('Docker Image Push') {
       steps {
         sh 'docker push $IMAGE:$TAG'
