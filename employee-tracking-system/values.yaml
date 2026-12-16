@@ -9,7 +9,7 @@ Namespace:
 app:
   replicasCount: 4
   imageName: iamankitdocker29/employee-tracking-system
-  tagName: "14"
+  tagName: "15"
   containerPortNumber: 8080
 
   service:
