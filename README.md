@@ -34,7 +34,8 @@ GitHub Actions:
 <br/><br/>
 
 <img width="1882" height="612" alt="image" src="https://github.com/user-attachments/assets/c0907106-d7a3-4001-9917-951d8490d1b4" /> <br/><br/>
-<img width="1435" height="255" alt="image" src="https://github.com/user-attachments/assets/9efe4bc8-dbb9-4e60-bdbb-7efef86a2cf2" /> <br/><br/>
+<img width="1432" height="332" alt="image" src="https://github.com/user-attachments/assets/8764d783-6d72-4f15-9a89-d304c1911572" />
+ <br/><br/>
 <br/><br/>
 
 
