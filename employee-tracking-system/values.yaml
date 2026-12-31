@@ -17,6 +17,15 @@ app:
     port: 80
     targetPortNumber: 8080      # port the Spring Boot container listens on
 
+   metrics:
+     cpuRequests: 100m
+     memoryRequests: 200Mi
+     cpuLimits: 500m
+     memoryLimits: 700Mi     
+     minReplicasCount: 5
+     maxReplicasCount:  10     
+     averageUtilization: 70 
+
 database:
   replicasCount: 2              # keep at 1: this setup does not do MySQL replication
   imageName: mysql:8.0
