@@ -83,11 +83,34 @@ GitHub Actions:
     ls -lh /var/lib/jenkins/.cache/trivy/db /var/lib/jenkins/.cache/trivy/java-db <br/>
 
   **#Install Metrics Server**
-  kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-  kubectl patch deployment metrics-server -n kube-system --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-   tls"}]'
-  kubectl rollout status deployment/metrics-server -n kube-system
-  sleep 60
-  kubectl top nodes
-  kubectl top pods -n emp-prod 
-  kubectl get hpa -n emp-prod
+   ## Metrics Server Installation
+
+     Metrics Server provides the CPU and memory metrics that the Horizontal Pod Autoscaler (HPA) needs.
+     
+     ### Prerequisites
+     - A running Kubernetes cluster (kubeadm)
+     - `kubectl` access to the cluster
+     
+     ### Install
+     
+     ```bash
+     # 1. Deploy Metrics Server
+     kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+     
+     # 2. Allow kubeadm self-signed kubelet certificates
+     kubectl patch deployment metrics-server -n kube-system --type=json \
+       -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+     
+     # 3. Wait until it is ready
+     kubectl rollout status deployment/metrics-server -n kube-system
+     ```
+     
+     ### Verify
+     
+     ```bash
+     kubectl top nodes
+     kubectl top pods -n emp-prod
+     kubectl get hpa -n emp-prod
+
+     
 ##We have created two services one is for stable app and other one is for canary-deployment service. Whenever we deploy new image version that time canary-service will create new vesrions  with their pod and then replaced with stable version.
