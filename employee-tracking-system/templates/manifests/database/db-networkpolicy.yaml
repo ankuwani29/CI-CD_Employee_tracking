@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy 
+metadata:
+  name: db-allow-app-only
+  namespace: {{ .Values.Namespace.name }}
+spec:
+  podSelector:
+     matchLabels:
+        app: db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from :
+          - podSelector:
+              matchLabels:
+                app:app
+      ports:
+        protocol: TCP 
+        port: {{ .Values.database.containerPort }} 
