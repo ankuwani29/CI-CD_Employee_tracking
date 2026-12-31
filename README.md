@@ -45,6 +45,7 @@ GitHub Actions:
  - local-path storage if not gp3.
  - ingress-nginx
  - add www.ankusys.com NodeIP  to local/host file.
+ - metrics Server
 
 **##Main commands:**
 - kubectl get all -n emp-prod
@@ -81,5 +82,12 @@ GitHub Actions:
     <br/>
     ls -lh /var/lib/jenkins/.cache/trivy/db /var/lib/jenkins/.cache/trivy/java-db <br/>
 
-   
+  **#Install Metrics Server**
+  kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+  kubectl patch deployment metrics-server -n kube-system --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-   tls"}]'
+  kubectl rollout status deployment/metrics-server -n kube-system
+  sleep 60
+  kubectl top nodes
+  kubectl top pods -n emp-prod 
+  kubectl get hpa -n emp-prod
 ##We have created two services one is for stable app and other one is for canary-deployment service. Whenever we deploy new image version that time canary-service will create new vesrions  with their pod and then replaced with stable version.
