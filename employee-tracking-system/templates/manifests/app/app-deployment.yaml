@@ -39,6 +39,14 @@ spec:
           image: "{{ .Values.app.imageName }}:{{ .Values.app.tagName }}"
           ports:
             - containerPort: {{ .Values.app.containerPortNumber }}
+          resources:
+            requests:
+                cpu: {{ .Values.app.metrics.cpuRequets }}
+                memory: {{ .Values.app.metrics.memoryRequets }}
+             
+            limits:
+                cpu: {{ .Values.app.metrics.cpuLimits }}
+                memory: {{ .Values.app.metrics.memoryLimits }}    
           env:
             - name: SPRING_DATASOURCE_URL
               valueFrom:
